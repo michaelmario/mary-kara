@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1000" height="800" fill="#f8f9fa" />
+  
+  <!-- Title -->
+  <text x="500" y="40" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">Karaoke Eternal - Application Flow</text>
+  
+  <!-- User Flow -->
+  <g id="user-flow">
+    <!-- Authentication -->
+    <rect x="100" y="100" width="160" height="80" rx="10" fill="#6c5ce7" />
+    <text x="180" y="145" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Authentication</text>
+    
+    <!-- User Dashboard -->
+    <rect x="100" y="230" width="160" height="80" rx="10" fill="#00b894" />
+    <text x="180" y="275" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">User Dashboard</text>
+    
+    <!-- Song Library -->
+    <rect x="100" y="360" width="160" height="80" rx="10" fill="#00b894" />
+    <text x="180" y="405" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Song Library</text>
+    
+    <!-- Playlist Management -->
+    <rect x="100" y="490" width="160" height="80" rx="10" fill="#00b894" />
+    <text x="180" y="535" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Playlist Management</text>
+    
+    <!-- Song Recording -->
+    <rect x="100" y="620" width="160" height="80" rx="10" fill="#00b894" />
+    <text x="180" y="665" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Song Recording</text>
+    
+    <!-- Arrows -->
+    <line x1="180" y1="180" x2="180" y2="230" stroke="#333" stroke-width="2" />
+    <polygon points="180,230 175,220 185,220" fill="#333" />
+    
+    <line x1="180" y1="310" x2="180" y2="360" stroke="#333" stroke-width="2" />
+    <polygon points="180,360 175,350 185,350" fill="#333" />
+    
+    <line x1="180" y1="440" x2="180" y2="490" stroke="#333" stroke-width="2" />
+    <polygon points="180,490 175,480 185,480" fill="#333" />
+    
+    <line x1="180" y1="570" x2="180" y2="620" stroke="#333" stroke-width="2" />
+    <polygon points="180,620 175,610 185,610" fill="#333" />
+  </g>
+  
+  <!-- Event Flow -->
+  <g id="event-flow">
+    <!-- Event Creation (Admin) -->
+    <rect x="400" y="100" width="160" height="80" rx="10" fill="#e17055" />
+    <text x="480" y="145" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Event Creation</text>
+    
+    <!-- Event Calendar -->
+    <rect x="400" y="230" width="160" height="80" rx="10" fill="#e17055" />
+    <text x="480" y="275" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Event Calendar</text>
+    
+    <!-- Playlist Submission -->
+    <rect x="400" y="360" width="160" height="80" rx="10" fill="#e17055" />
+    <text x="480" y="405" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Playlist Submission</text>
+    
+    <!-- Event Dashboard -->
+    <rect x="400" y="490" width="160" height="80" rx="10" fill="#e17055" />
+    <text x="480" y="535" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Event Dashboard</text>
+    
+    <!-- Event Playback -->
+    <rect x="400" y="620" width="160" height="80" rx="10" fill="#e17055" />
+    <text x="480" y="665" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Event Playback</text>
+    
+    <!-- Arrows -->
+    <line x1="480" y1="180" x2="480" y2="230" stroke="#333" stroke-width="2" />
+    <polygon points="480,230 475,220 485,220" fill="#333" />
+    
+    <line x1="480" y1="310" x2="480" y2="360" stroke="#333" stroke-width="2" />
+    <polygon points="480,360 475,350 485,350" fill="#333" />
+    
+    <line x1="480" y1="440" x2="480" y2="490" stroke="#333" stroke-width="2" />
+    <polygon points="480,490 475,480 485,480" fill="#333" />
+    
+    <line x1="480" y1="570" x2="480" y2="620" stroke="#333" stroke-width="2" />
+    <polygon points="480,620 475,610 485,610" fill="#333" />
+    
+    <!-- Cross connections -->
+    <line x1="260" y1="270" x2="400" y2="270" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="400,270 390,265 390,275" fill="#333" />
+    
+    <line x1="260" y1="400" x2="400" y2="400" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="400,400 390,395 390,405" fill="#333" />
+    
+    <line x1="260" y1="530" x2="400" y2="530" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="400,530 390,525 390,535" fill="#333" />
+  </g>
+  
+  <!-- Room & Queue Flow -->
+  <g id="room-queue-flow">
+    <!-- Room Management -->
+    <rect x="700" y="100" width="160" height="80" rx="10" fill="#0984e3" />
+    <text x="780" y="145" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Room Management</text>
+    
+    <!-- Queue Management -->
+    <rect x="700" y="230" width="160" height="80" rx="10" fill="#0984e3" />
+    <text x="780" y="275" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Queue Management</text>
+    
+    <!-- Media Player -->
+    <rect x="700" y="360" width="160" height="80" rx="10" fill="#0984e3" />
+    <text x="780" y="405" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Media Player</text>
+    
+    <!-- WebGL Visualizations -->
+    <rect x="700" y="490" width="160" height="80" rx="10" fill="#0984e3" />
+    <text x="780" y="535" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">WebGL Visualizations</text>
+    
+    <!-- Admin Panel -->
+    <rect x="700" y="620" width="160" height="80" rx="10" fill="#0984e3" />
+    <text x="780" y="665" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Admin Panel</text>
+    
+    <!-- Arrows -->
+    <line x1="780" y1="180" x2="780" y2="230" stroke="#333" stroke-width="2" />
+    <polygon points="780,230 775,220 785,220" fill="#333" />
+    
+    <line x1="780" y1="310" x2="780" y2="360" stroke="#333" stroke-width="2" />
+    <polygon points="780,360 775,350 785,350" fill="#333" />
+    
+    <line x1="780" y1="440" x2="780" y2="490" stroke="#333" stroke-width="2" />
+    <polygon points="780,490 775,480 785,480" fill="#333" />
+    
+    <line x1="780" y1="570" x2="780" y2="620" stroke="#333" stroke-width="2" />
+    <polygon points="780,620 775,610 785,610" fill="#333" />
+    
+    <!-- Cross connections -->
+    <line x1="560" y1="140" x2="700" y2="140" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="700,140 690,135 690,145" fill="#333" />
+    
+    <line x1="560" y1="270" x2="700" y2="270" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="700,270 690,265 690,275" fill="#333" />
+    
+    <line x1="560" y1="400" x2="700" y2="400" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="700,400 690,395 690,405" fill="#333" />
+    
+    <line x1="560" y1="660" x2="700" y2="660" stroke="#333" stroke-width="2" stroke-dasharray="5,5" />
+    <polygon points="700,660 690,655 690,665" fill="#333" />
+  </g>
+  
+  <!-- Legend -->
+  <rect x="100" y="730" width="20" height="20" fill="#6c5ce7" />
+  <text x="130" y="745" font-family="Arial" font-size="14" fill="#333">Authentication Flow</text>
+  
+  <rect x="300" y="730" width="20" height="20" fill="#00b894" />
+  <text x="330" y="745" font-family="Arial" font-size="14" fill="#333">User Features</text>
+  
+  <rect x="500" y="730" width="20" height="20" fill="#e17055" />
+  <text x="530" y="745" font-family="Arial" font-size="14" fill="#333">Event Management</text>
+  
+  <rect x="700" y="730" width="20" height="20" fill="#0984e3" />
+  <text x="730" y="745" font-family="Arial" font-size="14" fill="#333">Room & Media Features</text>
+  
+  <!-- Firebase Integration -->
+  <text x="500" y="780" font-family="Arial" font-size="16" font-style="italic" text-anchor="middle" fill="#666">All components integrate with Firebase for real-time data and authentication</text>
+</svg>

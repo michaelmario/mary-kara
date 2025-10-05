@@ -1,0 +1,118 @@
+/* Variables de couleurs optimisées pour l'accessibilité */
+:root {
+  /* Couleurs principales avec contraste amélioré */
+  --primary-color: #0056b3;         /* Bleu plus foncé pour un meilleur contraste */
+  --primary-color-hover: #003d82;   /* Version plus foncée pour le survol */
+  --secondary-color: #6c757d;       /* Gris moyen */
+  --secondary-color-hover: #5a6268; /* Gris plus foncé pour le survol */
+  
+  /* Couleurs de texte avec contraste élevé */
+  --text-color-dark: #212529;       /* Presque noir pour le texte principal */
+  --text-color-light: #f8f9fa;      /* Blanc cassé pour le texte sur fond foncé */
+  
+  /* Couleurs d'état avec contraste amélioré */
+  --success-color: #198754;         /* Vert foncé pour succès */
+  --warning-color: #cc8800;         /* Orange foncé pour avertissement */
+  --danger-color: #dc3545;          /* Rouge pour erreur */
+  --info-color: #0dcaf0;            /* Bleu clair pour information */
+  
+  /* Couleurs de fond */
+  --bg-light: #ffffff;              /* Blanc pour le fond principal */
+  --bg-dark: #343a40;               /* Gris foncé pour les sections contrastées */
+  --bg-alt: #f8f9fa;                /* Gris très clair pour les sections alternées */
+  
+  /* Couleurs de bordure */
+  --border-color: #dee2e6;          /* Gris clair pour les bordures */
+  --border-color-focus: #86b7fe;    /* Bleu clair pour les éléments en focus */
+  
+  /* Couleurs pour les boutons */
+  --button-primary-bg: var(--primary-color);
+  --button-primary-text: var(--text-color-light);
+  --button-secondary-bg: var(--secondary-color);
+  --button-secondary-text: var(--text-color-light);
+  --button-danger-bg: var(--danger-color);
+  --button-danger-text: var(--text-color-light);
+}
+
+/* Classes d'utilité pour le contraste */
+.high-contrast {
+  --primary-color: #004494;         /* Bleu encore plus foncé */
+  --secondary-color: #555555;       /* Gris plus foncé */
+  --text-color-dark: #000000;       /* Noir pur */
+  --text-color-light: #ffffff;      /* Blanc pur */
+  --border-color: #000000;          /* Bordures noires pour plus de contraste */
+}
+
+/* Focus styles pour l'accessibilité */
+*:focus {
+  outline: 3px solid var(--border-color-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Styles pour le texte */
+body {
+  color: var(--text-color-dark);
+  background-color: var(--bg-light);
+}
+
+/* Styles pour les liens */
+a {
+  color: var(--primary-color);
+  text-decoration: underline; /* Toujours souligner les liens pour l'accessibilité */
+}
+
+a:hover, a:focus {
+  color: var(--primary-color-hover);
+  text-decoration: underline;
+}
+
+/* Styles pour les boutons */
+button, 
+.btn {
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.btn-secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+}
+
+.btn-danger {
+  background-color: var(--button-danger-bg);
+  color: var(--button-danger-text);
+}
+
+/* Styles pour les formulaires */
+input, select, textarea {
+  border: 2px solid var(--border-color);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-color-focus);
+}
+
+/* Styles pour les notifications */
+.alert-success {
+  background-color: var(--success-color);
+  color: var(--text-color-light);
+}
+
+.alert-warning {
+  background-color: var(--warning-color);
+  color: var(--text-color-light);
+}
+
+.alert-danger {
+  background-color: var(--danger-color);
+  color: var(--text-color-light);
+}
+
+.alert-info {
+  background-color: var(--info-color);
+  color: var(--text-color-dark);
+}

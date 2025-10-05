@@ -1,0 +1,151 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super_admin';
+    }
+    
+    // Helper function to check if user is super admin
+    function isSuperAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super_admin';
+    }
+    
+    // Helper function to check if user is anonymous (guest)
+    function isGuest() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      // Users can read their own data
+      allow read: if request.auth != null && request.auth.uid == userId;
+      
+      // Users can update their own data, but not their role
+      allow update: if request.auth != null && 
+                     request.auth.uid == userId && 
+                     !('role' in request.resource.data) || 
+                     request.resource.data.role == resource.data.role;
+      
+      // Users can delete their own account (RGPD)
+      allow delete: if request.auth != null && request.auth.uid == userId;
+      
+      // Only admins can read all user data
+      allow read: if request.auth != null && isAdmin();
+      
+      // Only super admins can update user roles
+      allow update: if request.auth != null && 
+                     (isSuperAdmin() || 
+                     (isAdmin() && request.resource.data.role != 'super_admin'));
+      
+      // User subcollections for personal data
+      match /playlists/{playlistId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      
+      match /favorites/{favoriteId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      
+      match /history/{historyId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // Playlists collection
+    match /playlists/{playlistId} {
+      // Anyone can read playlists
+      allow read: if request.auth != null;
+      
+      // Only admins can create, update, or delete playlists
+      allow create, update, delete: if request.auth != null && isAdmin();
+    }
+    
+    // Presence collection for online status
+    match /presence/{userId} {
+      // Anyone can read presence data
+      allow read: if request.auth != null;
+      
+      // Users can only write their own presence (including guests)
+      allow write: if request.auth != null && (request.auth.uid == userId || 
+                   (userId.matches('guest_.*') && request.auth.token.firebase.sign_in_provider == 'anonymous'));
+    }
+    
+    // Events collection for event management
+    match /events/{eventId} {
+      // Anyone can read events
+      allow read: if request.auth != null;
+      
+      // Only admins can create, update, or delete events
+      allow write: if request.auth != null && isAdmin();
+      
+      // Subcollection for event participants
+      match /participants/{userId} {
+        allow read: if request.auth != null;
+        // Users can register or unregister themselves
+        allow create, update, delete: if request.auth != null && userId == request.auth.uid;
+        // Admins can manage all participants
+        allow write: if request.auth != null && isAdmin();
+      }
+      
+      // Subcollection for event playlists
+      match /playlists/{playlistId} {
+        allow read: if request.auth != null;
+        // Users can submit their own playlists
+        allow create, update, delete: if request.auth != null && 
+          request.resource.data.userId == request.auth.uid;
+        // Admins can manage all playlists
+        allow write: if request.auth != null && isAdmin();
+      }
+    }
+    
+    // Other collections with standard auth
+    match /{document=**} {
+      // Allow read access to all authenticated users including guests
+      allow read: if request.auth != null;
+      
+      // Allow write access to regular users but not guests
+      allow write: if request.auth != null && !isGuest();
+    }
+    
+    // Karaoke rooms collection
+    match /rooms/{roomId} {
+      // Anyone can read room data
+      allow read: if request.auth != null;
+      
+      // Anyone can create rooms
+      allow create: if request.auth != null;
+      
+      // Only host or admin can update/delete rooms
+      allow update, delete: if request.auth != null && (resource.data.hostId == request.auth.uid || isAdmin());
+      
+      // Subcollection for room participants
+      match /participants/{userId} {
+        allow read: if request.auth != null;
+        allow create, update: if request.auth != null && request.auth.uid == userId;
+        allow delete: if request.auth != null && (request.auth.uid == userId || resource.data.hostId == request.auth.uid || isAdmin());
+      }
+      
+      // Subcollection for song queue
+      match /queue/{songId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+        allow update, delete: if request.auth != null && (resource.data.userId == request.auth.uid || resource.data.hostId == request.auth.uid || isAdmin());
+      }
+      
+      // Subcollection for chat messages
+      match /messages/{messageId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+        allow update, delete: if request.auth != null && (resource.data.userId == request.auth.uid || resource.data.hostId == request.auth.uid || isAdmin());
+      }
+    }
+    
+    // Chat collection
+    match /chat/{chatId} {
+      // Guests can read and send chat messages
+      allow read, create: if request.auth != null;
+    }
+  }
+}
